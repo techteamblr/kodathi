@@ -335,3 +335,18 @@ test('Balu’s padi pooja at the temple, Friday 4 December at 7:00 pm, on both s
   expect(ics).toContain('SUMMARY:Balu’s padi pooja at the temple');
   expect(ics).toContain('DTSTART:20261204T133000Z');
 });
+
+test('the padi pooja at the temple on 3 December is the newest album, with three upright photos, on both sites', async ({ page }) => {
+  await page.goto('/simple/gallery/');
+  const al = page.locator('[id="2026-12-03-padi-pooja-temple"]');
+  await expect(page.locator('.s-album').first()).toHaveAttribute('id', '2026-12-03-padi-pooja-temple');
+  await expect(al.locator('h2')).toHaveText('Padi Pooja at Temple');
+  await expect(al).toContainText('3 December 2026 · 3 photos');
+  for (const img of await al.locator('img').all()) {
+    await img.scrollIntoViewIfNeeded();
+    // portrait, as taken: taller than wide
+    await expect.poll(() => img.evaluate((i) => i.complete && i.naturalHeight > i.naturalWidth)).toBe(true);
+  }
+  await page.goto('/gallery/');
+  await expect(page.locator('[data-album="2026-12-03-padi-pooja-temple"]')).toHaveCount(1);
+});

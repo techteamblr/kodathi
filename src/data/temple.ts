@@ -217,8 +217,17 @@ export const swamiRole = { chief: 'Chief Guruswamy', guruswamy: 'Guruswamy', swa
 export type Media = { type: 'photo' | 'video'; src: string; thumb: string; w: number; h: number; alt: string; label: string; /** videos only: a short silent cut that can open the gallery page, and its still */ loop?: string; loopPoster?: string };
 export type Album = { id: string; title: string; kn: string; te: string; date: string; kind: 'padi' | 'kanne' | 'festival'; items: Media[] };
 const g = (album: string, f: string) => `gallery/${album}/${f}`;
-const A = '2026-11-12-padi-pooja-temple', B = '2026-11-14-kanne-pooja-home', C = '2026-11-16-padi-pooja-mullur';
+const A = '2026-11-12-padi-pooja-temple', B = '2026-11-14-kanne-pooja-home', C = '2026-11-16-padi-pooja-mullur', D = '2026-12-03-padi-pooja-temple';
 export const albums: Album[] = [
+  {
+    // the Thursday padi pooja at the temple, 03-12-2026 (user's photos IMG_9563–9565, sent that night)
+    id: D, title: 'Padi Pooja at Temple', kn: 'ದೇವಸ್ಥಾನದಲ್ಲಿ ಪಡಿಪೂಜೆ', te: 'ఆలయంలో పడిపూజ', date: '2026-12-03', kind: 'padi',
+    items: [
+      { type: 'photo', src: g(D, 'photo-1.jpg'), thumb: g(D, 'photo-1-sm.jpg'), w: 1200, h: 1600, label: 'Photo 1', alt: 'Swamys fill the lamp-lit hall as the guruswamys stand before the garlanded shrine' },
+      { type: 'photo', src: g(D, 'photo-2.jpg'), thumb: g(D, 'photo-2-sm.jpg'), w: 1200, h: 1600, label: 'Photo 2', alt: 'Swamys and devotees with folded hands before the lit, garlanded shrine' },
+      { type: 'photo', src: g(D, 'photo-3.jpg'), thumb: g(D, 'photo-3-sm.jpg'), w: 1200, h: 1600, label: 'Photo 3', alt: 'Close to the shrine: flower garlands, the lit lamps and a swamy with folded hands' },
+    ],
+  },
   {
     // name as the temple gave it; videos from the temple's Google Drive folder, 16-11-2026 (IMG_8986 to IMG_8994).
     // Video 4 keeps only its first 12 seconds: after that the phone was turned and the picture lies on its side.

@@ -1,4 +1,6 @@
 import { about, offerings, festivals, schedule, swamis, albums, kanneBrings, visitNotes, kanneAsk, temple, address } from '../data/temple.ts';
+// albums are found by id, so a new album at the top never shifts these keys
+const album = (id: string) => albums.find((a) => a.id === id)!;
 // English is the source. Regional drafts need the temple owner’s review.
 export const en = {
   "shared.navigation.01": {
@@ -1262,13 +1264,13 @@ export const en = {
     "notes": ""
   },
   "simple.gallery.08": {
-    "text": albums[2].title,
+    "text": album('2026-11-12-padi-pooja-temple').title,
     "page": "simple: gallery",
     "where": "simple.gallery",
     "notes": ""
   },
   "simple.gallery.09": {
-    "text": albums[1].title,
+    "text": album('2026-11-14-kanne-pooja-home').title,
     "page": "simple: gallery",
     "where": "simple.gallery",
     "notes": ""
@@ -1550,13 +1552,13 @@ export const en = {
     "notes": ""
   },
   "simple.galleryCaptions.01": {
-    "text": albums[2].items[0].alt,
+    "text": album('2026-11-12-padi-pooja-temple').items[0].alt,
     "page": "simple: galleryCaptions",
     "where": "simple.galleryCaptions",
     "notes": ""
   },
   "simple.galleryCaptions.02": {
-    "text": albums[2].items[1].alt,
+    "text": album('2026-11-12-padi-pooja-temple').items[1].alt,
     "page": "simple: galleryCaptions",
     "where": "simple.galleryCaptions",
     "notes": ""
@@ -1574,73 +1576,73 @@ export const en = {
     "notes": ""
   },
   "simple.galleryCaptions.05": {
-    "text": albums[0].items[0].alt,
+    "text": album('2026-11-16-padi-pooja-mullur').items[0].alt,
     "page": "simple: galleryCaptions",
     "where": "simple.galleryCaptions",
     "notes": ""
   },
   "simple.galleryCaptions.06": {
-    "text": albums[0].items[1].alt,
+    "text": album('2026-11-16-padi-pooja-mullur').items[1].alt,
     "page": "simple: galleryCaptions",
     "where": "simple.galleryCaptions",
     "notes": ""
   },
   "simple.galleryCaptions.07": {
-    "text": albums[0].items[2].alt,
+    "text": album('2026-11-16-padi-pooja-mullur').items[2].alt,
     "page": "simple: galleryCaptions",
     "where": "simple.galleryCaptions",
     "notes": ""
   },
   "simple.galleryCaptions.08": {
-    "text": albums[0].items[3].alt,
+    "text": album('2026-11-16-padi-pooja-mullur').items[3].alt,
     "page": "simple: galleryCaptions",
     "where": "simple.galleryCaptions",
     "notes": ""
   },
   "simple.galleryCaptions.09": {
-    "text": albums[0].items[4].alt,
+    "text": album('2026-11-16-padi-pooja-mullur').items[4].alt,
     "page": "simple: galleryCaptions",
     "where": "simple.galleryCaptions",
     "notes": ""
   },
   "simple.galleryCaptions.10": {
-    "text": albums[0].items[5].alt,
+    "text": album('2026-11-16-padi-pooja-mullur').items[5].alt,
     "page": "simple: galleryCaptions",
     "where": "simple.galleryCaptions",
     "notes": ""
   },
   "simple.galleryCaptions.11": {
-    "text": albums[1].items[0].alt,
+    "text": album('2026-11-14-kanne-pooja-home').items[0].alt,
     "page": "simple: galleryCaptions",
     "where": "simple.galleryCaptions",
     "notes": ""
   },
   "simple.galleryCaptions.12": {
-    "text": albums[1].items[1].alt,
+    "text": album('2026-11-14-kanne-pooja-home').items[1].alt,
     "page": "simple: galleryCaptions",
     "where": "simple.galleryCaptions",
     "notes": ""
   },
   "simple.galleryCaptions.13": {
-    "text": albums[1].items[2].alt,
+    "text": album('2026-11-14-kanne-pooja-home').items[2].alt,
     "page": "simple: galleryCaptions",
     "where": "simple.galleryCaptions",
     "notes": ""
   },
   "simple.galleryCaptions.14": {
-    "text": albums[1].items[3].alt,
+    "text": album('2026-11-14-kanne-pooja-home').items[3].alt,
     "page": "simple: galleryCaptions",
     "where": "simple.galleryCaptions",
     "notes": ""
   },
   "simple.galleryCaptions.15": {
-    "text": albums[2].items[2].alt,
+    "text": album('2026-11-12-padi-pooja-temple').items[2].alt,
     "page": "simple: galleryCaptions",
     "where": "simple.galleryCaptions",
     "notes": ""
   },
   "simple.galleryCaptions.16": {
-    "text": albums[2].items[3].alt,
+    "text": album('2026-11-12-padi-pooja-temple').items[3].alt,
     "page": "simple: galleryCaptions",
     "where": "simple.galleryCaptions",
     "notes": ""
