@@ -532,6 +532,14 @@ export const te = {
     "text": "పడిపూజ చేయించుకోవడానికి వాట్సాప్‌లో మెసేజ్ పంపండి",
     "status": "draft"
   },
+  "simple.events.25": {
+    "text": "ఆలయంలో {person} గారి పడిపూజ",
+    "status": "draft"
+  },
+  "simple.events.26": {
+    "text": "ఆలయంలోని 18 మెట్ల మీద {when}.",
+    "status": "draft"
+  },
   "simple.maala.01": {
     "text": "Monday 9 November 2026 నుంచి మాలధారణ జరుగుతోంది. గురుస్వామి దగ్గర మాల వేయించుకోండి. ఆ రోజు నుంచి మీ 41 రోజులు మొదలవుతాయి.",
     "status": "draft"

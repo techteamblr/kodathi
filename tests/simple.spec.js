@@ -313,3 +313,24 @@ test('round swamy photos use square crops with room above the head', async ({ pa
   await page.goto('/simple/');
   await expect(page.locator('.s-circles img[alt="Lokesh Reddy Swamy"]')).toHaveAttribute('src', /chief-sq\.jpg$/);
 });
+
+test('Balu’s padi pooja at the temple, Friday 4 December at 7:00 pm, on both sites and in all three languages', async ({ page }) => {
+  await page.clock.setSystemTime(new Date('2026-12-03T10:00:00+05:30'));
+  await page.goto('/simple/');
+  const row = page.locator('.s-ev[data-date="2026-12-04"]');
+  await expect(row).toContainText('Balu’s padi pooja at the temple');
+  await expect(row).toContainText('Tomorrow');
+  await expect(row).toContainText('7:00 pm');
+  await expect(row).toContainText('At the temple');
+  await expect(row.getByRole('link', { name: 'Directions to the temple' })).toHaveAttribute('href', /^https:\/\/maps\.app\.goo\.gl\//);
+  await expect(page.locator('[data-note-text]')).toHaveText('Tomorrow: Balu’s padi pooja at the temple');
+  await page.goto('/simple/kn/');
+  await expect(page.locator('.s-ev[data-date="2026-12-04"]')).toContainText('ದೇವಸ್ಥಾನದಲ್ಲಿ Balu ಅವರ ಪಡಿಪೂಜೆ');
+  await page.goto('/simple/te/');
+  await expect(page.locator('.s-ev[data-date="2026-12-04"]')).toContainText('ఆలయంలో Balu గారి పడిపూజ');
+  await page.goto('/festivals/');
+  await expect(page.locator('.cal__row', { hasText: 'Balu’s padi pooja at the temple' })).toContainText('Friday, 7:00 pm');
+  const ics = await (await page.request.get('/cal/padi-2026-12-04-temple.ics')).text();
+  expect(ics).toContain('SUMMARY:Balu’s padi pooja at the temple');
+  expect(ics).toContain('DTSTART:20261204T133000Z');
+});

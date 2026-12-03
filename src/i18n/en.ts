@@ -799,6 +799,18 @@ export const en = {
     "where": "simple.events",
     "notes": ""
   },
+  "simple.events.25": {
+    "text": "{person}’s padi pooja at the temple",
+    "page": "simple: events",
+    "where": "simple.events",
+    "notes": "A padi pooja at the temple offered by a named person (Balu, 4 December 2026)."
+  },
+  "simple.events.26": {
+    "text": "{when}, on the eighteen steps at the temple.",
+    "page": "simple: events",
+    "where": "simple.events",
+    "notes": ""
+  },
   "simple.maala.01": {
     "text": "Maala dharana is going on since Monday 9 November 2026. Take the mala from a guruswamy; your 41 days begin on that day.",
     "page": "simple: maala",

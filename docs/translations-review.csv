@@ -132,6 +132,8 @@
 "simple.events.22","simple: events","simple.events","Add {event} to your calendar","{event} ಅನ್ನು ನಿಮ್ಮ ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ","{event} ను మీ క్యాలెండర్‌లో చేర్చండి","draft",""
 "simple.events.23","simple: events","simple.events","Ask about {event} on WhatsApp","{event} ಬಗ್ಗೆ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕೇಳಿ","{event} గురించి వాట్సాప్‌లో అడగండి","draft",""
 "simple.events.24","simple: events","simple.events","Offer padi pooja on WhatsApp","ಪಡಿಪೂಜೆ ಸೇವೆಗಾಗಿ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ತಿಳಿಸಿ","పడిపూజ చేయించుకోవడానికి వాట్సాప్‌లో మెసేజ్ పంపండి","draft",""
+"simple.events.25","simple: events","simple.events","{person}’s padi pooja at the temple","ದೇವಸ್ಥಾನದಲ್ಲಿ {person} ಅವರ ಪಡಿಪೂಜೆ","ఆలయంలో {person} గారి పడిపూజ","draft","A padi pooja at the temple offered by a named person (Balu, 4 December 2026)."
+"simple.events.26","simple: events","simple.events","{when}, on the eighteen steps at the temple.","ದೇವಸ್ಥಾನದ 18 ಮೆಟ್ಟಿಲುಗಳ ಮೇಲೆ {when}.","ఆలయంలోని 18 మెట్ల మీద {when}.","draft",""
 "simple.maala.01","simple: maala","simple.maala","Maala dharana is going on since Monday 9 November 2026. Take the mala from a guruswamy; your 41 days begin on that day.","Monday 9 November 2026 ರಿಂದ ಮಾಲಾಧಾರಣೆ ನಡೆಯುತ್ತಿದೆ. ಗುರುಸ್ವಾಮಿಯಿಂದ ಮಾಲೆ ಹಾಕಿಸಿಕೊಳ್ಳಿ. ಆ ದಿನದಿಂದ ನಿಮ್ಮ 41 ದಿನಗಳು ಆರಂಭವಾಗುತ್ತವೆ.","Monday 9 November 2026 నుంచి మాలధారణ జరుగుతోంది. గురుస్వామి దగ్గర మాల వేయించుకోండి. ఆ రోజు నుంచి మీ 41 రోజులు మొదలవుతాయి.","draft"," Original date retained verbatim; calendar labels elsewhere are localised."
 "simple.maala.02","simple: maala","simple.maala","Count your 41 days","ನಿಮ್ಮ 41 ದಿನಗಳನ್ನು ಎಣಿಸಿ","మీ 41 రోజులు లెక్కించుకోండి","draft",""
 "simple.maala.03","simple: maala","simple.maala","The day you took the mala","ನೀವು ಮಾಲೆ ಹಾಕಿದ ದಿನ","మీరు మాల వేసుకున్న రోజు","draft",""

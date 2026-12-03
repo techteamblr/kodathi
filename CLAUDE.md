@@ -99,7 +99,9 @@ All other terms and their sources are in `src/data/temple.ts` and the README.
 - Add a padi pooja: one line in `padiPoojas` (date, temple or home, host, place, when, optional map
   link). It shows highlighted in Coming up and Events, and in the scrolling "Today / Tomorrow" notice
   (`src/components/Ticker.astro`), then drops off after its day. Example entry: Mahesh Swamy's home,
-  Mullur, 16-11-2026, with a map link.
+  Mullur, 16-11-2026, with a map link. A padi pooja at the temple offered by someone: `at: 'temple', host`
+  gives "<host>’s padi pooja at the temple" (Balu's, Friday 04-12-2026, 7:00 pm, user 03-12-2026). Its
+  Kannada/Telugu lines are draft keys `simple.events.25`/`26` in `src/i18n/` (names stay as written).
 - Add an album: files in `public/media/gallery/<date>-<event>/` (photo-N.jpg, photo-N-sm.jpg,
   video-N.mp4, video-N.jpg) plus one entry in `albums`.
 - Pages: `src/pages/` (index, gallery, poojas, festivals = Events, swamis, resources, visit). Components:

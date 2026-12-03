@@ -532,6 +532,14 @@ export const kn = {
     "text": "ಪಡಿಪೂಜೆ ಸೇವೆಗಾಗಿ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ತಿಳಿಸಿ",
     "status": "draft"
   },
+  "simple.events.25": {
+    "text": "ದೇವಸ್ಥಾನದಲ್ಲಿ {person} ಅವರ ಪಡಿಪೂಜೆ",
+    "status": "draft"
+  },
+  "simple.events.26": {
+    "text": "ದೇವಸ್ಥಾನದ 18 ಮೆಟ್ಟಿಲುಗಳ ಮೇಲೆ {when}.",
+    "status": "draft"
+  },
   "simple.maala.01": {
     "text": "Monday 9 November 2026 ರಿಂದ ಮಾಲಾಧಾರಣೆ ನಡೆಯುತ್ತಿದೆ. ಗುರುಸ್ವಾಮಿಯಿಂದ ಮಾಲೆ ಹಾಕಿಸಿಕೊಳ್ಳಿ. ಆ ದಿನದಿಂದ ನಿಮ್ಮ 41 ದಿನಗಳು ಆರಂಭವಾಗುತ್ತವೆ.",
     "status": "draft"

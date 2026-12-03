@@ -163,9 +163,11 @@ export const padiPoojas: PadiPooja[] = [
   { date: '2026-11-16', at: 'home', host: 'Mahesh Swamy', place: 'Mullur', when: 'Evening', time: '18:00', map: 'https://maps.app.goo.gl/ojYMhbLgjpkRx9qNA' },
   // the user did not know whose home (17-11-2026): no host, so only the place is shown
   { date: '2026-11-17', at: 'home', place: 'Kudlu', when: 'Evening', time: '18:00', map: 'https://maps.app.goo.gl/oinPCm499mcU5vAv5' },
+  // Balu's padi pooja at our temple, Friday 4 December 2026, 7:00 pm (user, 03-12-2026)
+  { date: '2026-12-04', at: 'temple', host: 'Balu', place: 'temple', when: 'Evening', time: '19:00' },
 ];
 /** a home padi pooja without a host (the temple did not say whose home) shows only the place */
-export const padiTitle = (p: PadiPooja) => (p.at === 'home' ? (p.host ? `Padi pooja at ${p.host}’s home, ${p.place}` : `Padi pooja at ${p.place}`) : 'Padi pooja at the temple');
+export const padiTitle = (p: PadiPooja) => (p.at === 'home' ? (p.host ? `Padi pooja at ${p.host}’s home, ${p.place}` : `Padi pooja at ${p.place}`) : p.host ? `${p.host}’s padi pooja at the temple` : 'Padi pooja at the temple');
 /** WhatsApp message a first-time swamy sends for help with what to bring. */
 export const kanneAsk = 'Swamiye Sharanam. I am taking the mala for the first time. Can you help me with what to bring and where to get it?';
 export const padiAbout = (p: PadiPooja) => (p.at === 'home' ? (p.host ? `${p.when}, at ${p.host}’s home in ${p.place}.` : `${p.when}, in ${p.place}.`) : `${p.when}, on the eighteen steps at the temple.`);

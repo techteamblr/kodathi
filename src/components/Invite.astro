@@ -4,7 +4,7 @@
 // already promised are shown so people can pick another.
 import Sc from './Sc.astro';
 import { temple, terms, padiPoojas, padiTitle } from '../data/temple';
-const taken = padiPoojas.map((p) => ({ date: p.date, title: padiTitle(p).replace(/^Padi pooja at /, '') }));
+const taken = padiPoojas.map((p) => ({ date: p.date, title: p.at === 'home' ? padiTitle(p).replace(/^Padi pooja at /, '') : 'the temple' }));
 const nice = (s: string) => new Intl.DateTimeFormat('en-IN', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' }).format(new Date(s + 'T00:00:00+05:30'));
 ---
 <div class="inv" data-invite data-wa={temple.whatsapp} data-taken={JSON.stringify(taken)}>
