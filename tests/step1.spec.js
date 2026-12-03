@@ -171,8 +171,9 @@ test('coming up lists maala dharana, padi pooja and the next three dated events'
   // the Kudlu padi pooja (17-11-2026) comes next, then the Mandala pooja
   await expect(visible.nth(3)).toContainText('Padi pooja at Kudlu');
   await expect(visible.nth(3)).toContainText('In 2 days');
-  await expect(visible.nth(4)).toContainText('Mandala pooja');
-  await expect(visible.nth(4)).toContainText('In 42 days');
+  // then Balu's padi pooja at the temple (4 December)
+  await expect(visible.nth(4)).toContainText('Balu’s padi pooja at the temple');
+  await expect(visible.nth(4)).toContainText('In 19 days');
 });
 
 test('the Mullur padi pooja shows as Today on its day and is gone the day after', async ({ page }) => {

@@ -76,7 +76,8 @@ test('home: the temple name, the road, both pooja times, and today’s padi pooj
 test('the day after, Kudlu has gone and the strip is back to the chant', async ({ page }) => {
   await page.clock.setSystemTime(new Date('2026-11-18T09:00:00+05:30'));
   await page.goto('/simple/');
-  await expect(page.locator('.s-ev:visible').first()).toContainText('Mandala pooja');
+  await expect(page.locator('.s-ev:visible').first()).toContainText('Balu’s padi pooja at the temple');
+  await expect(page.locator('.s-ev:visible').nth(1)).toContainText('Mandala pooja');
   await expect(page.locator('[data-note-text]')).toHaveText('Swamiye Sharanam Ayyappa');
 });
 

@@ -85,7 +85,15 @@ test.describe('Invite our swamys', () => {
 });
 
 test('once the promised evening has passed it leaves the list', async ({ page }) => {
+  // after Kudlu (17 November) only Balu's padi pooja at the temple (4 December) is still promised
   await page.clock.setFixedTime(new Date('2026-11-18T10:00:00+05:30'));
+  await page.goto('/festivals/#invite');
+  await expect(page.locator('[data-taken-date]:visible')).toHaveCount(1);
+  await expect(page.locator('[data-taken-date="2026-12-04"]')).toBeVisible();
+});
+
+test('once every promised evening has passed, the list is gone', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-05T10:00:00+05:30'));
   await page.goto('/festivals/#invite');
   await expect(page.locator('[data-taken-list]')).toHaveCount(0);
 });
