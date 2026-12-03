@@ -26,9 +26,9 @@ test('the lamp film stays behind the temple’s name; the padi pooja video lives
   // the temple is named in the words, not by a picture
   await expect(page.locator('.hero__sub')).toContainText('Ayyappa Swamy and a Shiva linga, away from the city among trees by the lake.');
   await expect(page.locator('#nada')).not.toContainText(/Padi Pooja at Temple \| 12-11-2026/);
-  // the video is still on the site: it opens the gallery
+  // the home hero stays the lamp film; the newest padi pooja clip (03-12-2026) opens the gallery instead
   await page.goto('/gallery/');
-  await expect(page.locator('[data-gx-video]')).toHaveAttribute('poster', /2026-11-16-padi-pooja-mullur\/loop-1\.jpg$/);
+  await expect(page.locator('[data-gx-video]')).toHaveAttribute('poster', /2026-12-03-padi-pooja-temple\/loop-1\.jpg$/);
 });
 
 test('with motion turned off the first screen still names the temple', async ({ browser }) => {

@@ -341,8 +341,8 @@ test('the padi pooja at the temple on 3 December is the newest album, with three
   const al = page.locator('[id="2026-12-03-padi-pooja-temple"]');
   await expect(page.locator('.s-album').first()).toHaveAttribute('id', '2026-12-03-padi-pooja-temple');
   await expect(al.locator('h2')).toHaveText('Padi Pooja at Temple');
-  await expect(al).toContainText('3 December 2026 · 3 photos, 2 videos');
-  await expect(al.locator('[data-type="video"]')).toHaveCount(2);
+  await expect(al).toContainText('3 December 2026 · 3 photos, 3 videos');
+  await expect(al.locator('[data-type="video"]')).toHaveCount(3);
   for (const img of await al.locator('img').all()) {
     await img.scrollIntoViewIfNeeded();
     // portrait, as taken: taller than wide

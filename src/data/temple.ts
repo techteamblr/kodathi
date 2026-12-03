@@ -229,6 +229,9 @@ export const albums: Album[] = [
       // two videos from the user's Google Drive links, recorded 03-12-2026 about 9:30 pm
       { type: 'video', src: g(D, 'video-1.mp4'), thumb: g(D, 'video-1.jpg'), w: 540, h: 960, label: 'Video 1', alt: 'Swamys and devotees gather before the decorated eighteen steps, video' },
       { type: 'video', src: g(D, 'video-2.mp4'), thumb: g(D, 'video-2.jpg'), w: 540, h: 960, label: 'Video 2', alt: 'Swamys before the lit eighteen steps as devotees watch with folded hands, video' },
+      // the user's edited clip of the evening (03-12-2026); its 4-second silent cut of the camphor flame before
+      // Ayyappa now opens the Gallery page (newest video with a loop)
+      { type: 'video', src: g(D, 'video-3.mp4'), thumb: g(D, 'video-3.jpg'), w: 540, h: 960, label: 'Video 3', alt: 'The eighteen steps lit with lamps, then camphor burning before Ayyappa and the decorated shrine, video', loop: g(D, 'loop-1.mp4'), loopPoster: g(D, 'loop-1.jpg') },
     ],
   },
   {

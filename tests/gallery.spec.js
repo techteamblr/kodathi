@@ -7,9 +7,9 @@ const KANNE = '2026-11-14-kanne-pooja-home';
 const MULLUR = '2026-11-16-padi-pooja-mullur';
 const MULLUR_NAME = 'Padi Pooja, Mahesh Swamy’s Home, Mullur';
 const NEW = '2026-12-03-padi-pooja-temple';
-// item numbers in page order: 3 December at the temple 0–4 (3 photos, 2 videos), Mullur 5–10 (videos),
-// Kanne 11–14 (photos), Padi at temple on 12 November 15–18
-const K0 = 11, TOTAL = 19;
+// item numbers in page order: 3 December at the temple 0–5 (3 photos, 3 videos), Mullur 6–11 (videos),
+// Kanne 12–15 (photos), Padi at temple on 12 November 16–19
+const K0 = 12, TOTAL = 20;
 
 /** Bring a photo of an album on screen (they are stacked and peel away on scroll), then tap it. */
 async function openItem(page, i) {
@@ -28,7 +28,7 @@ test.describe('Gallery page', () => {
     await expect(albums.nth(0)).toHaveAttribute('data-album', NEW);
     await expect(albums.nth(0).locator('h2')).toHaveText('Padi Pooja at Temple');
     await expect(albums.nth(0)).toContainText('03-12-2026');
-    await expect(albums.nth(0)).toContainText('3 photos · 2 videos');
+    await expect(albums.nth(0)).toContainText('3 photos · 3 videos');
     await expect(albums.nth(1)).toHaveAttribute('data-album', MULLUR);
     await expect(albums.nth(1).locator('h2')).toHaveText(MULLUR_NAME);
     await expect(albums.nth(1)).toContainText('16-11-2026');
@@ -41,7 +41,7 @@ test.describe('Gallery page', () => {
     await expect(albums.nth(3).locator('h2')).toHaveText('Padi Pooja at Temple');
     await expect(albums.nth(3)).toContainText('12-11-2026');
     await expect(albums.nth(3)).toContainText('2 photos · 2 videos');
-    await expect(page.locator('[data-gal-total]')).toHaveText('4 albums · 9 photos · 10 videos');
+    await expect(page.locator('[data-gal-total]')).toHaveText('4 albums · 9 photos · 11 videos');
     // thumbnails load
     for (const img of await page.locator('.tile__btn img').all()) {
       await img.scrollIntoViewIfNeeded();
@@ -310,9 +310,11 @@ test.describe('Gallery motion (phones first)', () => {
       if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
     });
     await expect(page.locator('[data-gx-end]')).toHaveCSS('opacity', '1');
-    await expect(page.locator('[data-gx-end]')).toContainText(`${MULLUR_NAME} | 16-11-2026`);
+    // the newest video with a loop opens the page: Thursday's padi pooja at the temple (03-12-2026)
+    await expect(page.locator('[data-gx-end]')).toContainText('Padi Pooja at Temple | 03-12-2026');
     await page.getByRole('button', { name: /^Watch with sound/ }).click();
-    await expect(page.locator('[data-lb-cap]')).toHaveText(`${MULLUR_NAME} | 16-11-2026`);
+    await expect(page.locator('[data-lb-cap]')).toHaveText('Padi Pooja at Temple | 03-12-2026');
+    await expect(page.locator('video.lb__media')).toHaveAttribute('src', /2026-12-03-padi-pooja-temple\/video-3\.mp4$/);
     await expect(page.locator('video.lb__media')).toBeVisible();
   });
 
