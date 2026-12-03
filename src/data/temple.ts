@@ -225,7 +225,7 @@ export const albums: Album[] = [
     items: [
       { type: 'photo', src: g(D, 'photo-1.jpg'), thumb: g(D, 'photo-1-sm.jpg'), w: 1200, h: 1600, label: 'Photo 1', alt: 'Swamys fill the lamp-lit hall as the guruswamys stand before the garlanded shrine' },
       { type: 'photo', src: g(D, 'photo-2.jpg'), thumb: g(D, 'photo-2-sm.jpg'), w: 1200, h: 1600, label: 'Photo 2', alt: 'Swamys and devotees with folded hands before the lit, garlanded shrine' },
-      { type: 'photo', src: g(D, 'photo-3.jpg'), thumb: g(D, 'photo-3-sm.jpg'), w: 1200, h: 1600, label: 'Photo 3', alt: 'Close to the shrine: flower garlands, the lit lamps and a swamy with folded hands' },
+      { type: 'photo', src: g(D, 'photo-3.jpg'), thumb: g(D, 'photo-3-sm.jpg'), w: 1200, h: 1600, label: 'Photo 3', alt: 'The garlanded shrine with its lamps lit, and a swamy with folded hands' },
       // two videos from the user's Google Drive links, recorded 03-12-2026 about 9:30 pm
       { type: 'video', src: g(D, 'video-1.mp4'), thumb: g(D, 'video-1.jpg'), w: 540, h: 960, label: 'Video 1', alt: 'Swamys and devotees gather before the decorated eighteen steps, video' },
       { type: 'video', src: g(D, 'video-2.mp4'), thumb: g(D, 'video-2.jpg'), w: 540, h: 960, label: 'Video 2', alt: 'Swamys before the lit eighteen steps as devotees watch with folded hands, video' },

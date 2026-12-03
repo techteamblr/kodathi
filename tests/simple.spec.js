@@ -152,8 +152,8 @@ test('guruswamys: Lokesh Reddy Swamy, then Anjineyulu Swamy; Rambabu and Mahesh 
 
 test('gallery: every album, and a photo opens full screen; Android back closes it and stays on the page', async ({ page }) => {
   await page.goto('/simple/gallery/');
-  await expect(page.locator('.s-album h2')).toHaveText(['Padi Pooja, Mahesh Swamy’s Home, Mullur', 'Kanne Pooja, Home', 'Padi Pooja at Temple']);
-  await page.locator('[data-item][data-type="photo"]').first().click();
+  await expect(page.locator('.s-album h2')).toHaveText(['Padi Pooja at Temple', 'Padi Pooja, Mahesh Swamy’s Home, Mullur', 'Kanne Pooja, Home', 'Padi Pooja at Temple']);
+  await page.locator('[id="2026-11-14-kanne-pooja-home"] [data-item][data-type="photo"]').first().click();
   const lb = page.locator('[data-lb]');
   await expect(lb).toBeVisible();
   await expect(lb.locator('img')).toHaveAttribute('src', /photo-2\.jpg$/);

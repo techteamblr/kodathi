@@ -6,8 +6,10 @@ const PADI = '2026-11-12-padi-pooja-temple';
 const KANNE = '2026-11-14-kanne-pooja-home';
 const MULLUR = '2026-11-16-padi-pooja-mullur';
 const MULLUR_NAME = 'Padi Pooja, Mahesh Swamy’s Home, Mullur';
-// item numbers in page order: Mullur 0–5 (videos), Kanne 6–9 (photos), Padi at temple 10–13
-const K0 = 6, TOTAL = 14;
+const NEW = '2026-12-03-padi-pooja-temple';
+// item numbers in page order: 3 December at the temple 0–4 (3 photos, 2 videos), Mullur 5–10 (videos),
+// Kanne 11–14 (photos), Padi at temple on 12 November 15–18
+const K0 = 11, TOTAL = 19;
 
 /** Bring a photo of an album on screen (they are stacked and peel away on scroll), then tap it. */
 async function openItem(page, i) {
@@ -22,20 +24,24 @@ test.describe('Gallery page', () => {
     await page.goto('/gallery/');
     await expect(page.getByRole('heading', { level: 1, name: 'Gallery' })).toBeVisible();
     const albums = page.locator('[data-album]');
-    await expect(albums).toHaveCount(3);
-    await expect(albums.nth(0)).toHaveAttribute('data-album', MULLUR);
-    await expect(albums.nth(0).locator('h2')).toHaveText(MULLUR_NAME);
-    await expect(albums.nth(0)).toContainText('16-11-2026');
-    await expect(albums.nth(0)).toContainText('16 November 2026 · 6 videos');
-    await expect(albums.nth(0)).not.toContainText('0 photos');
-    await expect(albums.nth(1)).toHaveAttribute('data-album', KANNE);
-    await expect(albums.nth(1).locator('h2')).toHaveText('Kanne Pooja, Home');
-    await expect(albums.nth(1)).toContainText('14-11-2026');
-    await expect(albums.nth(1)).toContainText('4 photos');
-    await expect(albums.nth(2).locator('h2')).toHaveText('Padi Pooja at Temple');
-    await expect(albums.nth(2)).toContainText('12-11-2026');
-    await expect(albums.nth(2)).toContainText('2 photos · 2 videos');
-    await expect(page.locator('[data-gal-total]')).toHaveText('3 albums · 6 photos · 8 videos');
+    await expect(albums).toHaveCount(4);
+    await expect(albums.nth(0)).toHaveAttribute('data-album', NEW);
+    await expect(albums.nth(0).locator('h2')).toHaveText('Padi Pooja at Temple');
+    await expect(albums.nth(0)).toContainText('03-12-2026');
+    await expect(albums.nth(0)).toContainText('3 photos · 2 videos');
+    await expect(albums.nth(1)).toHaveAttribute('data-album', MULLUR);
+    await expect(albums.nth(1).locator('h2')).toHaveText(MULLUR_NAME);
+    await expect(albums.nth(1)).toContainText('16-11-2026');
+    await expect(albums.nth(1)).toContainText('16 November 2026 · 6 videos');
+    await expect(albums.nth(1)).not.toContainText('0 photos');
+    await expect(albums.nth(2)).toHaveAttribute('data-album', KANNE);
+    await expect(albums.nth(2).locator('h2')).toHaveText('Kanne Pooja, Home');
+    await expect(albums.nth(2)).toContainText('14-11-2026');
+    await expect(albums.nth(2)).toContainText('4 photos');
+    await expect(albums.nth(3).locator('h2')).toHaveText('Padi Pooja at Temple');
+    await expect(albums.nth(3)).toContainText('12-11-2026');
+    await expect(albums.nth(3)).toContainText('2 photos · 2 videos');
+    await expect(page.locator('[data-gal-total]')).toHaveText('4 albums · 9 photos · 10 videos');
     // thumbnails load
     for (const img of await page.locator('.tile__btn img').all()) {
       await img.scrollIntoViewIfNeeded();
@@ -64,7 +70,7 @@ test.describe('Gallery page', () => {
   test('with only a few albums there are no filter buttons to get in the way', async ({ page }) => {
     await page.goto('/gallery/');
     await expect(page.locator('[data-filter]')).toHaveCount(0);
-    await expect(page.locator('[data-album]:visible')).toHaveCount(3);
+    await expect(page.locator('[data-album]:visible')).toHaveCount(4);
   });
 
   test('the viewer opens full screen with the caption "Name | date", and steps with buttons and keys', async ({ page }) => {
@@ -222,7 +228,7 @@ test.describe('Gallery motion (phones first)', () => {
   test('one photo holds the middle of the screen and each album’s photo slides up over the last', async ({ page }) => {
     await page.goto('/gallery/');
     const rows = page.locator('[data-ix]');
-    await expect(rows).toHaveCount(3);
+    await expect(rows).toHaveCount(4);
     const at = (f) => page.evaluate((f) => {
       const el = document.querySelector('[data-gx-index]');
       const y = el.getBoundingClientRect().top + window.scrollY + (el.offsetHeight - window.innerHeight) * f;
@@ -241,23 +247,23 @@ test.describe('Gallery motion (phones first)', () => {
     expect(Math.abs(a.x - b.x) + Math.abs(a.y - b.y)).toBeLessThan(2);
     const vp = page.viewportSize();
     expect(Math.abs(a.x + a.width / 2 - vp.width / 2)).toBeLessThan(3);
-    // a quarter of the way, the second photo covers half the frame
-    await at(0.25);
+    // a sixth of the way (half of the first of three slides), the second photo covers half the frame
+    await at(1 / 6);
     await expect.poll(() => clip(1)).toMatch(/inset\((4|5)\d(\.\d+)?%/);
     // at the end it has taken the frame, and its small caption names the album
     await at(1);
-    await expect(rows.nth(2)).toHaveClass(/is-on/);
+    await expect(rows.nth(3)).toHaveClass(/is-on/);
     await expect(rows.nth(0)).not.toHaveClass(/is-on/);
     // fully up (allowing for a fraction of a pixel of rounding)
-    await expect.poll(() => clip(2)).toMatch(/^$|^inset\(0(\.\d+)?%/);
+    await expect.poll(() => clip(3)).toMatch(/^$|^inset\(0(\.\d+)?%/);
     await expect(page.locator('[data-ix-bg="2026-11-12-padi-pooja-temple"]')).toHaveClass(/is-on/);
-    await expect(rows.nth(2).locator('.gx-list__cap')).toContainText('Padi Pooja at Temple');
-    await expect(rows.nth(2).locator('.gx-list__cap')).toContainText('12-11-2026 · 2 photos · 2 videos');
+    await expect(rows.nth(3).locator('.gx-list__cap')).toContainText('Padi Pooja at Temple');
+    await expect(rows.nth(3).locator('.gx-list__cap')).toContainText('12-11-2026 · 2 photos · 2 videos');
     // there are no giant names: the caption is small
-    const size = await rows.nth(2).locator('.gx-list__t').evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    const size = await rows.nth(3).locator('.gx-list__t').evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
     expect(size).toBeLessThanOrEqual(44);
     // tapping the photo goes to that album
-    await rows.nth(2).locator('[data-ix-card]').click();
+    await rows.nth(3).locator('[data-ix-card]').click();
     await expect(page.locator('#album-2026-11-12-padi-pooja-temple')).toBeInViewport();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
   });
